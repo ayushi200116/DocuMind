@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.auth import router as auth_router
+from app.api.workspace import router as workspace_router
 from app.core.config import get_settings
 from app.core.postgres import get_postgres_engine
 
@@ -19,6 +20,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth_router)
+app.include_router(workspace_router)
 
 
 @app.get("/api/v1/health", tags=["health"])

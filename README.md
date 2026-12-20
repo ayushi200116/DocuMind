@@ -9,7 +9,7 @@ For the detailed setup walkthrough, command history, Supabase introduction, data
 - Supabase hosts PostgreSQL. FastAPI connects to it with SQLAlchemy and psycopg using a server-side `DATABASE_URL`.
 - The `pgvector` PostgreSQL extension stores embeddings and performs similarity search; Azure AI Search is not used.
 - FastAPI registration/login endpoints use app-managed JWTs in HttpOnly cookies and Argon2 password hashes. Future data endpoints must scope every query to the verified user.
-- Local model settings and the database connection string belong in the backend environment, never in frontend code.
+- The Groq API key and database connection string belong in the backend environment, never in frontend code.
 
 ## Prerequisites
 
@@ -17,12 +17,12 @@ For the detailed setup walkthrough, command history, Supabase introduction, data
 - Python 3.11 or newer
 - uv for backend dependency management
 - A Supabase PostgreSQL project with the Session Pooler enabled (provided by Supabase)
-- Ollama installed locally for local model inference (optional until model features are implemented)
+- A Groq API key for document-grounded answers
 
 ## Run locally
 
 1. In Supabase, copy the PostgreSQL Session Pooler connection string and keep its database password private.
-2. Copy `backend/.env.example` to `backend/.env`, set `DATABASE_URL`, and set a new random `JWT_SECRET_KEY` (at least 32 characters). Never commit the local file.
+2. Copy `backend/.env.example` to `backend/.env`, set `DATABASE_URL`, a new random `JWT_SECRET` (at least 32 characters), and your Groq key in `LLM_API_KEY`. Keep `LLM_MODE=api`; `mock` mode does not call a provider. Set `LITELLM_URL` to `https://api.groq.com/openai/v1` for the direct Groq API. Never commit the local file.
 3. In a terminal, start the backend and check `http://127.0.0.1:8001/api/v1/health/postgres` to verify the connection. This health check does not require the schema migration.
 
 	```powershell
